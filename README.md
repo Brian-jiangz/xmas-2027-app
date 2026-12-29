@@ -56,6 +56,9 @@ does not link to or load anything from Pgyer.
 - Uses the Apple system font stack and a `rem`-based type scale, so browser
   text enlargement scales the layout. The page is verified at 200% text on a
   390 px viewport without horizontal overflow.
+- Uses a centered product lockup and short feature copy for a calm first
+  view. Installation steps, release facts and SHA-256 verification stay
+  available in a native, collapsed-by-default disclosure below.
 - Uses a translucent sticky toolbar material over the content layer, with a
   solid fallback for reduced transparency and browsers without
   `backdrop-filter`.

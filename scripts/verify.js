@@ -47,6 +47,8 @@ async function inspectViewport(browser, origin, viewport, name, colorScheme = "l
   assert.equal(await page.locator("a[href*='pgyer.com']").count(), 0);
   assert.equal(await page.locator("script[src^='http'],link[rel='stylesheet'][href^='http'],img[src^='http']").count(), 0);
   assert.equal(await page.locator("#browser-note").isVisible(), false);
+  assert.equal(await page.locator(".more-details").getAttribute("open"), null, "release details start collapsed");
+  assert.equal(await page.locator("#copy-hash").isVisible(), false, "technical details stay out of the first view");
   assert.equal(await page.evaluate((scheme) => matchMedia(`(prefers-color-scheme: ${scheme})`).matches, colorScheme), true);
   const expectedBackground = colorScheme === "dark" ? "rgb(7, 19, 31)" : "rgb(242, 247, 251)";
   assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), expectedBackground);
@@ -59,7 +61,7 @@ async function inspectViewport(browser, origin, viewport, name, colorScheme = "l
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   assert.ok(overflow <= 1, `no horizontal overflow (${name}, overflow=${overflow})`);
 
-  for (const selector of [".brand", ".site-nav a", "#copy-hash", ".footer-nav a"]) {
+  for (const selector of [".brand", ".site-nav a", ".more-details summary", ".footer-nav a"]) {
     const boxes = await page.locator(selector).evaluateAll((nodes) => nodes.map((node) => {
       const box = node.getBoundingClientRect();
       return { width: box.width, height: box.height };
@@ -70,18 +72,32 @@ async function inspectViewport(browser, origin, viewport, name, colorScheme = "l
     }
   }
 
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.screenshot({ path: path.join(previews, `${name}.png`), fullPage: true });
+  await page.screenshot({ path: path.join(previews, `${name}-first-screen.png`), fullPage: false });
+
+  await page.locator(".more-details summary").click();
+  assert.equal(await page.locator(".more-details").getAttribute("open"), "", "release details expand");
+  assert.equal(await page.locator("#copy-hash").isVisible(), true, "checksum copy control appears when expanded");
+  const copyButtonBox = await page.locator("#copy-hash").boundingBox();
+  assert.ok(copyButtonBox.width >= 44 && copyButtonBox.height >= 44, "copy button has a 44px hit area");
+
   await page.locator("#copy-hash").click();
   await page.waitForFunction(() => document.querySelector("#copy-status").textContent === "Copied");
   assert.ok(await page.locator("#copy-hash").evaluate((node) => node.classList.contains("is-copied")));
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expectedHash);
   await page.waitForFunction(() => document.querySelector("#copy-status").textContent === "", null, { timeout: 4000 });
 
+  if (name === "desktop" || name === "mobile") {
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({ path: path.join(previews, `${name}-details-open.png`), fullPage: true });
+  }
+  await page.locator(".more-details summary").click();
+  assert.equal(await page.locator(".more-details").getAttribute("open"), null, "release details collapse again");
+
   assert.deepEqual(errors, [], `no browser errors (${name})`);
   assert.ok(requests.every((request) => request.startsWith(origin)), "page loads only same-origin assets");
 
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await page.screenshot({ path: path.join(previews, `${name}.png`), fullPage: true });
-  await page.screenshot({ path: path.join(previews, `${name}-first-screen.png`), fullPage: false });
   await context.close();
   return {
     name,
