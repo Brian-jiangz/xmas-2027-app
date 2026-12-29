@@ -49,6 +49,23 @@ GitHub can be slower or intermittently unavailable from mainland China. The
 existing Pgyer listing can remain as an alternative China mirror; this page
 does not link to or load anything from Pgyer.
 
+## Interface
+
+- Follows the system light or dark appearance through
+  `prefers-color-scheme`; there is no separate in-page theme switch.
+- Uses the Apple system font stack and a `rem`-based type scale, so browser
+  text enlargement scales the layout. The page is verified at 200% text on a
+  390 px viewport without horizontal overflow.
+- Uses a translucent sticky toolbar material over the content layer, with a
+  solid fallback for reduced transparency and browsers without
+  `backdrop-filter`.
+- Keeps every navigation, footer, download and copy control at least
+  44 by 44 CSS px.
+- Respects reduced motion and increased contrast preferences.
+- All 38 checked text/background pairs across light and dark mode pass the
+  skill's stricter 4.5:1 text contrast floor; the lowest measured pair is
+  4.86:1. Focus indicators pass 3:1.
+
 ## Updating the Android release
 
 1. Build and verify the new signed APK in `xmas-ios`.
@@ -81,8 +98,9 @@ npm run serve
 npm test
 ```
 
-`npm test` checks desktop, tablet and mobile layouts, first-screen download
-visibility, same-origin assets, responsive overflow, checksum copying, the
+`npm test` checks color contrast, desktop, tablet and mobile layouts in light
+and dark mode, first-screen download visibility, 44 px hit areas, 200% text,
+reduced motion, same-origin assets, responsive overflow, checksum copying, the
 actual APK download hash and the in-app browser notice.
 
 ## Notes

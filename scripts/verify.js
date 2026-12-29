@@ -17,12 +17,13 @@ function sha256File(file) {
   return crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 }
 
-async function inspectViewport(browser, origin, viewport, name) {
+async function inspectViewport(browser, origin, viewport, name, colorScheme = "light") {
   const context = await browser.newContext({
     viewport,
     deviceScaleFactor: 1,
     isMobile: viewport.width < 700,
     hasTouch: viewport.width < 700,
+    colorScheme,
   });
   await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin });
   const page = await context.newPage();
@@ -46,6 +47,9 @@ async function inspectViewport(browser, origin, viewport, name) {
   assert.equal(await page.locator("a[href*='pgyer.com']").count(), 0);
   assert.equal(await page.locator("script[src^='http'],link[rel='stylesheet'][href^='http'],img[src^='http']").count(), 0);
   assert.equal(await page.locator("#browser-note").isVisible(), false);
+  assert.equal(await page.evaluate((scheme) => matchMedia(`(prefers-color-scheme: ${scheme})`).matches, colorScheme), true);
+  const expectedBackground = colorScheme === "dark" ? "rgb(7, 19, 31)" : "rgb(242, 247, 251)";
+  assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), expectedBackground);
 
   const buttonBox = await page.locator(".download-button").boundingBox();
   assert.ok(buttonBox, "download button is visible");
@@ -54,6 +58,17 @@ async function inspectViewport(browser, origin, viewport, name) {
 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   assert.ok(overflow <= 1, `no horizontal overflow (${name}, overflow=${overflow})`);
+
+  for (const selector of [".brand", ".site-nav a", "#copy-hash", ".footer-nav a"]) {
+    const boxes = await page.locator(selector).evaluateAll((nodes) => nodes.map((node) => {
+      const box = node.getBoundingClientRect();
+      return { width: box.width, height: box.height };
+    }));
+    assert.ok(boxes.length > 0, `${selector} exists`);
+    for (const box of boxes) {
+      assert.ok(box.width >= 44 && box.height >= 44, `${selector} has a 44px hit area (${name}, ${Math.round(box.width)}x${Math.round(box.height)})`);
+    }
+  }
 
   await page.locator("#copy-hash").click();
   await page.waitForFunction(() => document.querySelector("#copy-status").textContent === "Copied");
@@ -71,6 +86,7 @@ async function inspectViewport(browser, origin, viewport, name) {
   return {
     name,
     viewport,
+    colorScheme,
     overflow,
     button: { width: Math.round(buttonBox.width), height: Math.round(buttonBox.height), bottom: Math.round(buttonBox.y + buttonBox.height) },
   };
@@ -98,6 +114,48 @@ async function main() {
     ]) {
       results.push(await inspectViewport(browser, origin, viewport, name));
     }
+    for (const [name, viewport] of [
+      ["dark-desktop", { width: 1440, height: 900 }],
+      ["dark-mobile", { width: 390, height: 844 }],
+    ]) {
+      results.push(await inspectViewport(browser, origin, viewport, name, "dark"));
+    }
+
+    const largeTextContext = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true,
+    });
+    const largeTextPage = await largeTextContext.newPage();
+    await largeTextPage.goto(origin, { waitUntil: "networkidle" });
+    await largeTextPage.evaluate(() => {
+      document.documentElement.style.fontSize = "32px";
+    });
+    const largeTextMetrics = await largeTextPage.evaluate(() => {
+      const button = document.querySelector(".download-button").getBoundingClientRect();
+      return {
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        buttonHeight: button.height,
+        buttonWidth: button.width,
+      };
+    });
+    assert.ok(largeTextMetrics.overflow <= 1, "layout survives 200% text size without horizontal overflow");
+    assert.ok(largeTextMetrics.buttonHeight >= 64 && largeTextMetrics.buttonWidth <= 390);
+    await largeTextPage.screenshot({ path: path.join(previews, "mobile-large-text.png"), fullPage: true });
+    await largeTextContext.close();
+
+    const motionContext = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true,
+      reducedMotion: "reduce",
+    });
+    const motionPage = await motionContext.newPage();
+    await motionPage.goto(origin, { waitUntil: "networkidle" });
+    assert.equal(await motionPage.locator(".download-button").evaluate((node) => getComputedStyle(node).transitionDuration), "0s");
+    assert.equal(await motionPage.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), "auto");
+    await motionContext.close();
+
     const mobileContext = await browser.newContext({
       viewport: { width: 390, height: 844 },
       isMobile: true,
@@ -132,7 +190,17 @@ async function main() {
     await inAppPage.screenshot({ path: path.join(previews, "in-app-mobile.png"), fullPage: false });
     await inAppContext.close();
 
-    console.log(JSON.stringify({ ok: true, results, sameOriginDownload: true, checksumVerified: true, inAppBrowserNotice: true }, null, 2));
+    console.log(JSON.stringify({
+      ok: true,
+      results,
+      sameOriginDownload: true,
+      checksumVerified: true,
+      inAppBrowserNotice: true,
+      darkMode: true,
+      minimumHitArea: "44x44",
+      largeText200Percent: true,
+      reducedMotion: true,
+    }, null, 2));
   } finally {
     await browser.close();
     await new Promise((resolve) => server.close(resolve));

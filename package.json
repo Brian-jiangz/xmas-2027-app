@@ -6,7 +6,9 @@
   "scripts": {
     "generate:qr": "node scripts/generate-qr.js",
     "serve": "node scripts/serve.js",
-    "test": "node scripts/verify.js"
+    "test": "node scripts/contrast-check.js && node scripts/verify.js",
+    "test:contrast": "node scripts/contrast-check.js",
+    "test:browser": "node scripts/verify.js"
   },
   "devDependencies": {
     "playwright-core": "^1.65.0",
