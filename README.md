@@ -1,0 +1,82 @@
+# XMAS MEL 2027 App Download
+
+Static GitHub Pages frontend and GitHub Releases host for the XMAS MEL 2027
+Android app.
+
+- Download page: <https://brian-jiangz.github.io/xmas-2027-app/>
+- Repository: <https://github.com/Brian-jiangz/xmas-2027-app>
+- Releases: <https://github.com/Brian-jiangz/xmas-2027-app/releases>
+- Printable QR code: `qr-code.png` and `qr-code.svg`
+
+## Current release
+
+| Field | Value |
+| --- | --- |
+| Version | `2.0.3` |
+| Build | `47` |
+| Release tag | `android-v2.0.3-47` |
+| Asset | `XMAS-2027-Android-2.0.3.apk` |
+| Size | `22,283,984` bytes (21.3 MB) |
+| Minimum Android | `8.0` (API 26) |
+| Package | `com.codexbrian.xmascompanion` |
+| SHA-256 | `7ce12444e15354c8fdffd7fdf25e80f9860937e1786d500b9b2b0776579039a4` |
+
+Direct download:
+<https://github.com/Brian-jiangz/xmas-2027-app/releases/download/android-v2.0.3-47/XMAS-2027-Android-2.0.3.apk>
+
+The APK is the signed release from
+`xmas-ios/build-android/XMAS-2027-Android-2.0.3-build47.apk`.
+
+## Hosting model
+
+- **GitHub Pages** serves the lightweight static page in `site/`. It has no
+  analytics, cookies, third-party scripts, external fonts or ads.
+- **GitHub Releases** stores the signed APK. The download button in
+  `site/index.html` points directly to the release asset.
+- The QR code points to the stable GitHub Pages address, so updating the app
+  does not require reprinting the QR code.
+
+GitHub can be slower or intermittently unavailable from mainland China. The
+existing Pgyer listing can remain as an alternative China mirror; this page
+does not link to or load anything from Pgyer.
+
+## Updating the Android release
+
+1. Build and verify the new signed APK in `xmas-ios`.
+2. Copy it to a versioned filename and create a GitHub release, for example:
+
+   ```sh
+   gh release create android-v2.0.3-47 \
+     /path/to/XMAS-2027-Android-2.0.3.apk \
+     --repo Brian-jiangz/xmas-2027-app \
+     --title "XMAS MEL 2027 2.0.3 (47) for Android" \
+     --notes-file /path/to/release-notes.md
+   ```
+
+3. Update the download URL, version, build, date, size and SHA-256 in
+   `site/index.html`.
+4. Run `npm test` and review `previews/`.
+5. Commit and push to `main`. The `pages.yml` workflow redeploys the page.
+
+The QR code stays pointed at the same Pages URL. Run `npm run generate:qr`
+only if that URL changes or the QR artwork needs to be regenerated.
+
+## Local verification
+
+```sh
+npm install
+npm run generate:qr
+npm run serve
+npm test
+```
+
+`npm test` checks desktop, tablet and mobile layouts, first-screen download
+visibility, same-origin assets, responsive overflow and checksum copying.
+
+## Notes
+
+- Android still shows its standard confirmation when an app is installed
+  outside Google Play. This is separate from the Pgyer advertising page.
+- The APK requests only `POST_NOTIFICATIONS` and has no Internet permission.
+- App icon and official conference banner are copied from the XMAS app asset
+  catalog. Lucide icon paths are inlined under the ISC license.

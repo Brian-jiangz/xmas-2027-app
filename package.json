@@ -1,0 +1,15 @@
+{
+  "name": "xmas-2027-app-download",
+  "version": "2.0.3",
+  "private": true,
+  "description": "GitHub Pages download portal for the XMAS MEL 2027 Android app",
+  "scripts": {
+    "generate:qr": "node scripts/generate-qr.js",
+    "serve": "node scripts/serve.js",
+    "test": "node scripts/verify.js"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.0",
+    "qrcode": "^1.5.4"
+  }
+}
