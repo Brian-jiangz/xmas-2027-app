@@ -21,7 +21,10 @@ Android app.
 | Package | `com.codexbrian.xmascompanion` |
 | SHA-256 | `7ce12444e15354c8fdffd7fdf25e80f9860937e1786d500b9b2b0776579039a4` |
 
-Direct download:
+Direct download (same origin as the download page):
+<https://brian-jiangz.github.io/xmas-2027-app/downloads/XMAS-2027-Android-2.0.3.apk>
+
+GitHub Release mirror:
 <https://github.com/Brian-jiangz/xmas-2027-app/releases/download/android-v2.0.3-47/XMAS-2027-Android-2.0.3.apk>
 
 The APK is the signed release from
@@ -29,10 +32,16 @@ The APK is the signed release from
 
 ## Hosting model
 
-- **GitHub Pages** serves the lightweight static page in `site/`. It has no
-  analytics, cookies, third-party scripts, external fonts or ads.
-- **GitHub Releases** stores the signed APK. The download button in
-  `site/index.html` points directly to the release asset.
+- **GitHub Pages** serves both the lightweight static page and the signed APK
+  from `site/`. The download button uses the same-origin path
+  `downloads/XMAS-2027-Android-2.0.3.apk`, so mobile browsers do not have to
+  follow a redirect through `github.com` and
+  `release-assets.githubusercontent.com`.
+- **GitHub Releases** keeps an immutable versioned copy of the same APK.
+- The page has no analytics, cookies, third-party scripts, external fonts or
+  ads. When a WeChat, Weibo, QQ or similar in-app browser is detected, the page
+  shows a short notice explaining how to reopen it in the system browser if
+  the download does not start.
 - The QR code points to the stable GitHub Pages address, so updating the app
   does not require reprinting the QR code.
 
@@ -43,7 +52,8 @@ does not link to or load anything from Pgyer.
 ## Updating the Android release
 
 1. Build and verify the new signed APK in `xmas-ios`.
-2. Copy it to a versioned filename and create a GitHub release, for example:
+2. Copy it into `site/downloads/` under a versioned filename and create a
+   GitHub release with the same file, for example:
 
    ```sh
    gh release create android-v2.0.3-47 \
@@ -53,8 +63,9 @@ does not link to or load anything from Pgyer.
      --notes-file /path/to/release-notes.md
    ```
 
-3. Update the download URL, version, build, date, size and SHA-256 in
-   `site/index.html`.
+3. Update the relative download URL, version, build, date, size and SHA-256 in
+   `site/index.html`, then remove the previous APK from `site/downloads/` to
+   keep the Pages artifact small.
 4. Run `npm test` and review `previews/`.
 5. Commit and push to `main`. The `pages.yml` workflow redeploys the page.
 
@@ -71,7 +82,8 @@ npm test
 ```
 
 `npm test` checks desktop, tablet and mobile layouts, first-screen download
-visibility, same-origin assets, responsive overflow and checksum copying.
+visibility, same-origin assets, responsive overflow, checksum copying, the
+actual APK download hash and the in-app browser notice.
 
 ## Notes
 

@@ -303,6 +303,22 @@ h1 {
   color: var(--ocean);
 }
 
+.browser-note {
+  max-width: 286px;
+  margin: 0;
+  padding: 9px 11px;
+  border-left: 3px solid var(--coral);
+  background: #FFF4EE;
+  color: var(--secondary);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.browser-note strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
 .artwork-band {
   padding: 0 0 8px;
   background: var(--paper);
@@ -840,6 +856,11 @@ h2 {
 
   .trust-line {
     justify-content: center;
+  }
+
+  .browser-note {
+    max-width: none;
+    text-align: left;
   }
 
   .artwork-frame {

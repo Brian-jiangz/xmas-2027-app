@@ -7,6 +7,7 @@ const path = require("path");
 
 const root = path.resolve(__dirname, "..", "site");
 const MIME = {
+  ".apk": "application/vnd.android.package-archive",
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
   ".jpg": "image/jpeg",

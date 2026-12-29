@@ -9,6 +9,14 @@
     return;
   }
 
+  const browserNote = document.getElementById("browser-note");
+  const userAgent = navigator.userAgent || "";
+  const inAppBrowser = /MicroMessenger|WeChat|Weibo|QQ\/|DingTalk|AlipayClient|FBAN|FBAV|Instagram|Line\//i.test(userAgent);
+
+  if (browserNote && inAppBrowser) {
+    browserNote.hidden = false;
+  }
+
   let resetTimer;
 
   async function writeClipboard(text) {

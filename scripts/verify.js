@@ -2,6 +2,7 @@
 "use strict";
 
 const assert = require("assert");
+const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 const { chromium } = require("playwright-core");
@@ -9,8 +10,12 @@ const { startServer } = require("./serve");
 
 const root = path.resolve(__dirname, "..");
 const previews = path.join(root, "previews");
-const expectedDownload = "https://github.com/Brian-jiangz/xmas-2027-app/releases/download/android-v2.0.3-47/XMAS-2027-Android-2.0.3.apk";
+const expectedDownload = "downloads/XMAS-2027-Android-2.0.3.apk";
 const expectedHash = "7ce12444e15354c8fdffd7fdf25e80f9860937e1786d500b9b2b0776579039a4";
+
+function sha256File(file) {
+  return crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+}
 
 async function inspectViewport(browser, origin, viewport, name) {
   const context = await browser.newContext({
@@ -40,6 +45,7 @@ async function inspectViewport(browser, origin, viewport, name) {
   assert.equal(await page.locator(".site-footer").count(), 1);
   assert.equal(await page.locator("a[href*='pgyer.com']").count(), 0);
   assert.equal(await page.locator("script[src^='http'],link[rel='stylesheet'][href^='http'],img[src^='http']").count(), 0);
+  assert.equal(await page.locator("#browser-note").isVisible(), false);
 
   const buttonBox = await page.locator(".download-button").boundingBox();
   assert.ok(buttonBox, "download button is visible");
@@ -72,6 +78,9 @@ async function inspectViewport(browser, origin, viewport, name) {
 
 async function main() {
   fs.mkdirSync(previews, { recursive: true });
+  const localApk = path.join(root, "site", expectedDownload);
+  assert.equal(fs.statSync(localApk).size, 22283984, "local Pages APK has the expected size");
+  assert.equal(sha256File(localApk), expectedHash, "local Pages APK has the expected SHA-256");
   const server = await startServer(0);
   const origin = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch({
@@ -89,7 +98,41 @@ async function main() {
     ]) {
       results.push(await inspectViewport(browser, origin, viewport, name));
     }
-    console.log(JSON.stringify({ ok: true, results }, null, 2));
+    const mobileContext = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true,
+      acceptDownloads: true,
+      userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+    });
+    const mobilePage = await mobileContext.newPage();
+    await mobilePage.goto(origin, { waitUntil: "networkidle" });
+    const [download] = await Promise.all([
+      mobilePage.waitForEvent("download", { timeout: 15000 }),
+      mobilePage.locator(".download-button").click(),
+    ]);
+    assert.equal(download.suggestedFilename(), "XMAS-2027-Android-2.0.3.apk");
+    assert.equal(await download.failure(), null);
+    assert.equal(sha256File(await download.path()), expectedHash, "download button returns the exact signed APK");
+    const apkResponse = await fetch(origin + expectedDownload, { method: "HEAD" });
+    assert.equal(apkResponse.status, 200);
+    assert.equal(apkResponse.headers.get("content-type"), "application/vnd.android.package-archive");
+    assert.equal(mobilePage.url(), origin, "download does not navigate away from the page");
+    await mobileContext.close();
+
+    const inAppContext = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true,
+      userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Mobile Safari/537.36 MicroMessenger/8.0.50",
+    });
+    const inAppPage = await inAppContext.newPage();
+    await inAppPage.goto(origin, { waitUntil: "networkidle" });
+    assert.equal(await inAppPage.locator("#browser-note").isVisible(), true, "in-app browser guidance is visible");
+    await inAppPage.screenshot({ path: path.join(previews, "in-app-mobile.png"), fullPage: false });
+    await inAppContext.close();
+
+    console.log(JSON.stringify({ ok: true, results, sameOriginDownload: true, checksumVerified: true, inAppBrowserNotice: true }, null, 2));
   } finally {
     await browser.close();
     await new Promise((resolve) => server.close(resolve));

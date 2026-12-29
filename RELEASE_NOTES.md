@@ -30,3 +30,6 @@ The release is signed by the XMAS Android signing certificate and requests
 only notification permission. Core content works offline.
 
 Download page: <https://brian-jiangz.github.io/xmas-2027-app/>
+
+Direct APK:
+<https://brian-jiangz.github.io/xmas-2027-app/downloads/XMAS-2027-Android-2.0.3.apk>
