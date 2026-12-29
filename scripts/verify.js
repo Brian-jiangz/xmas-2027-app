@@ -10,8 +10,8 @@ const { startServer } = require("./serve");
 
 const root = path.resolve(__dirname, "..");
 const previews = path.join(root, "previews");
-const expectedDownload = "downloads/XMAS-2027-Android-2.0.3.apk";
-const expectedHash = "7ce12444e15354c8fdffd7fdf25e80f9860937e1786d500b9b2b0776579039a4";
+const expectedDownload = "downloads/XMAS-2027-Android-2.0.4.apk";
+const expectedHash = "475f360003eec775cd64cd39bb859f6ba78e11e92771a30a40e9578b699af12f";
 
 function sha256File(file) {
   return crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
@@ -111,7 +111,7 @@ async function inspectViewport(browser, origin, viewport, name, colorScheme = "l
 async function main() {
   fs.mkdirSync(previews, { recursive: true });
   const localApk = path.join(root, "site", expectedDownload);
-  assert.equal(fs.statSync(localApk).size, 22283984, "local Pages APK has the expected size");
+  assert.equal(fs.statSync(localApk).size, 22480806, "local Pages APK has the expected size");
   assert.equal(sha256File(localApk), expectedHash, "local Pages APK has the expected SHA-256");
   const server = await startServer(0);
   const origin = `http://127.0.0.1:${server.address().port}/`;
@@ -185,7 +185,7 @@ async function main() {
       mobilePage.waitForEvent("download", { timeout: 15000 }),
       mobilePage.locator(".download-button").click(),
     ]);
-    assert.equal(download.suggestedFilename(), "XMAS-2027-Android-2.0.3.apk");
+    assert.equal(download.suggestedFilename(), "XMAS-2027-Android-2.0.4.apk");
     assert.equal(await download.failure(), null);
     assert.equal(sha256File(await download.path()), expectedHash, "download button returns the exact signed APK");
     const apkResponse = await fetch(origin + expectedDownload, { method: "HEAD" });

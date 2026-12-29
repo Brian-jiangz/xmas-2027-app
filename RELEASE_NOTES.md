@@ -1,4 +1,4 @@
-# XMAS MEL 2027 2.0.3 (47) for Android
+# XMAS MEL 2027 2.0.4 (51) for Android
 
 The official offline companion for the 8th Xiamen Symposium on Marine
 Environmental Sciences.
@@ -7,6 +7,13 @@ Environmental Sciences.
 
 - Updated official programme, including Keynote, Oral, Poster, Workshop,
   Town Hall and Other Events entries.
+- Faster tab switching, programme scrolling, global search, notes and
+  bookmark interactions, including reduced visual effects on older devices.
+- Me tools now separate My Notes from Presenter Workspace.
+- Refined Travel restaurants and hotels, dedicated address/contact copy
+  actions, and refreshment and lunch guidance in Help Desk.
+- My Schedule opens to All Days by default, with latest XMAS news linked from
+  Home.
 - Offline programme, presenter directory, session descriptions, personal
   schedule, notes and search.
 - Landscape Programme Layout and All Days view in My Schedule.
@@ -18,13 +25,13 @@ Environmental Sciences.
 
 ## Release details
 
-- Version: `2.0.3`
-- Android version code: `47`
+- Version: `2.0.4`
+- Android version code: `51`
 - Package: `com.codexbrian.xmascompanion`
 - Minimum Android: `8.0` (API 26)
-- File: `XMAS-2027-Android-2.0.3.apk`
-- Size: `22,283,984` bytes (21.3 MB)
-- SHA-256: `7ce12444e15354c8fdffd7fdf25e80f9860937e1786d500b9b2b0776579039a4`
+- File: `XMAS-2027-Android-2.0.4.apk`
+- Size: `22,480,806` bytes (21.4 MB)
+- SHA-256: `475f360003eec775cd64cd39bb859f6ba78e11e92771a30a40e9578b699af12f`
 
 The release is signed by the XMAS Android signing certificate and requests
 only notification permission. Core content works offline.
@@ -32,4 +39,4 @@ only notification permission. Core content works offline.
 Download page: <https://brian-jiangz.github.io/xmas-2027-app/>
 
 Direct APK:
-<https://brian-jiangz.github.io/xmas-2027-app/downloads/XMAS-2027-Android-2.0.3.apk>
+<https://brian-jiangz.github.io/xmas-2027-app/downloads/XMAS-2027-Android-2.0.4.apk>
