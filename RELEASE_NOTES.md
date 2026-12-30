@@ -1,40 +1,33 @@
-# XMAS MEL 2027 2.0.4 (52) for Android
+# XMAS MEL 2027 2.0.5 (53) for Android
 
 The official offline companion for the 8th Xiamen Symposium on Marine
 Environmental Sciences.
 
 ## What's included
 
-- Updated official programme, including Keynote, Oral, Poster, Workshop,
-  Town Hall and Other Events entries.
-- Replaced the Travel restaurant list with the organizer's latest Restaurants
-  and Cafes guidance for Xiamen Xinghe COCO Park, JFC Shangshang Center, and
-  Zhonghang Zijin Plaza, each with a direct Amap link.
-- Faster tab switching, programme scrolling, global search, notes and
-  bookmark interactions, including reduced visual effects on older devices.
-- Me tools now separate My Notes from Presenter Workspace.
-- Refined Travel restaurants and hotels, dedicated address/contact copy
-  actions, and refreshment and lunch guidance in Help Desk.
-- My Schedule opens to All Days by default, with latest XMAS news linked from
-  Home.
-- Offline programme, presenter directory, session descriptions, personal
-  schedule, notes and search.
-- Landscape Programme Layout and All Days view in My Schedule.
-- Local reminders plus system calendar and reminders integration.
-- Venue and floor maps, including Room 2 and Room 3 under Xiamen
-  International Conference Center Hotel.
-- Updated Exhibitors list with offline PDF profiles.
-- Travel, Wi-Fi, hotels, Help Desk contacts and Care Mode.
+- Refreshed the complete conference programme from the final 2026-12-30
+  database: 1,609 oral, poster and keynote reports, final session times,
+  rooms and withdrawal statuses.
+- Updated poster sessions to the confirmed 16:50-18:30 window on January
+  12-14, with 76 poster series across all three poster days.
+- Added scientific session conveners to the Presenters directory and updated
+  keynote, workshop, town hall, Lightning Talk and other event listings.
+- Updated exhibitor names, websites and the 19-company directory, including
+  the two new exhibitors and stable booth placeholders.
+- Includes the refreshed Help Desk, Restaurants, Travel and Hotels guidance.
+- Offline programme, presenter directory, personal schedule, local notes,
+  search, maps, reminders, Calendar export and Care Mode remain available
+  without an Internet connection.
 
 ## Release details
 
-- Version: `2.0.4`
-- Android version code: `52`
+- Version: `2.0.5`
+- Android version code: `53`
 - Package: `com.codexbrian.xmascompanion`
 - Minimum Android: `8.0` (API 26)
-- File: `XMAS-2027-Android-2.0.4.apk`
-- Size: `22,480,806` bytes (21.4 MB)
-- SHA-256: `61c96aeea8b905aae266233d6c6ec44a9cb2e9c4d988f6455b5fc8fd996f0c00`
+- File: `XMAS-2027-Android-2.0.5.apk`
+- Size: `22,468,518` bytes (21.4 MB)
+- SHA-256: `9f1b59bb3761c03c405a4980b0382c35798bf43ecdc039215baeaa7f685fefd6`
 
 The release is signed by the XMAS Android signing certificate and requests
 only notification permission. Core content works offline.
@@ -42,4 +35,4 @@ only notification permission. Core content works offline.
 Download page: <https://brian-jiangz.github.io/xmas-2027-app/>
 
 Direct APK:
-<https://brian-jiangz.github.io/xmas-2027-app/downloads/XMAS-2027-Android-2.0.4.apk>
+<https://brian-jiangz.github.io/xmas-2027-app/downloads/XMAS-2027-Android-2.0.5.apk>

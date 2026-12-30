@@ -12,29 +12,29 @@ Android app.
 
 | Field | Value |
 | --- | --- |
-| Version | `2.0.4` |
-| Build | `52` |
-| Release tag | `android-v2.0.4-52` |
-| Asset | `XMAS-2027-Android-2.0.4.apk` |
-| Size | `22,480,806` bytes (21.4 MB) |
+| Version | `2.0.5` |
+| Build | `53` |
+| Release tag | `android-v2.0.5-53` |
+| Asset | `XMAS-2027-Android-2.0.5.apk` |
+| Size | `22,468,518` bytes (21.4 MB) |
 | Minimum Android | `8.0` (API 26) |
 | Package | `com.codexbrian.xmascompanion` |
-| SHA-256 | `61c96aeea8b905aae266233d6c6ec44a9cb2e9c4d988f6455b5fc8fd996f0c00` |
+| SHA-256 | `9f1b59bb3761c03c405a4980b0382c35798bf43ecdc039215baeaa7f685fefd6` |
 
 Direct download (same origin as the download page):
-<https://brian-jiangz.github.io/xmas-2027-app/downloads/XMAS-2027-Android-2.0.4.apk>
+<https://brian-jiangz.github.io/xmas-2027-app/downloads/XMAS-2027-Android-2.0.5.apk>
 
 GitHub Release mirror:
-<https://github.com/Brian-jiangz/xmas-2027-app/releases/download/android-v2.0.4-52/XMAS-2027-Android-2.0.4.apk>
+<https://github.com/Brian-jiangz/xmas-2027-app/releases/download/android-v2.0.5-53/XMAS-2027-Android-2.0.5.apk>
 
 The APK is the signed release from
-`xmas-ios/build-android/XMAS-2027-Android-2.0.4-build52.apk`.
+`xmas-ios/build-android/XMAS-2027-Android-2.0.5-build53.apk`.
 
 ## Hosting model
 
 - **GitHub Pages** serves both the lightweight static page and the signed APK
   from `site/`. The download button uses the same-origin path
-  `downloads/XMAS-2027-Android-2.0.4.apk`, so mobile browsers do not have to
+  `downloads/XMAS-2027-Android-2.0.5.apk`, so mobile browsers do not have to
   follow a redirect through `github.com` and
   `release-assets.githubusercontent.com`.
 - **GitHub Releases** keeps an immutable versioned copy of the same APK.
@@ -76,10 +76,10 @@ does not link to or load anything from Pgyer.
    GitHub release with the same file, for example:
 
    ```sh
-   gh release create android-v2.0.4-52 \
-     /path/to/XMAS-2027-Android-2.0.4.apk \
+   gh release create android-v2.0.5-53 \
+     /path/to/XMAS-2027-Android-2.0.5.apk \
      --repo Brian-jiangz/xmas-2027-app \
-     --title "XMAS MEL 2027 2.0.4 (52) for Android" \
+     --title "XMAS MEL 2027 2.0.5 (53) for Android" \
      --notes-file /path/to/release-notes.md
    ```
 
