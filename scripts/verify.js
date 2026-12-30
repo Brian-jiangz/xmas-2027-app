@@ -11,7 +11,7 @@ const { startServer } = require("./serve");
 const root = path.resolve(__dirname, "..");
 const previews = path.join(root, "previews");
 const expectedDownload = "downloads/XMAS-2027-Android-2.0.4.apk";
-const expectedHash = "475f360003eec775cd64cd39bb859f6ba78e11e92771a30a40e9578b699af12f";
+const expectedHash = "61c96aeea8b905aae266233d6c6ec44a9cb2e9c4d988f6455b5fc8fd996f0c00";
 
 function sha256File(file) {
   return crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
