@@ -12,6 +12,7 @@ const root = path.resolve(__dirname, "..");
 const previews = path.join(root, "previews");
 const expectedDownload = "downloads/XMAS-2027-Android-2.0.5.apk";
 const expectedHash = "9f1b59bb3761c03c405a4980b0382c35798bf43ecdc039215baeaa7f685fefd6";
+const pgyerUrl = "https://www.pgyer.com/xmas-android";
 
 function sha256File(file) {
   return crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
@@ -44,7 +45,16 @@ async function inspectViewport(browser, origin, viewport, name, colorScheme = "l
   assert.equal(await page.locator(".feature").count(), 4);
   assert.equal(await page.locator("#sha256").textContent(), expectedHash);
   assert.equal(await page.locator(".site-footer").count(), 1);
-  assert.equal(await page.locator("a[href*='pgyer.com']").count(), 0);
+  assert.equal(await page.locator("a[href*='pgyer.com']").count(), 1);
+  assert.equal(await page.locator(".backup-download").getAttribute("href"), pgyerUrl);
+  assert.equal(await page.locator(".backup-download").getAttribute("target"), "_blank");
+  const backupQr = await page.locator(".backup-qr").evaluate((image) => ({
+    complete: image.complete,
+    naturalWidth: image.naturalWidth,
+    naturalHeight: image.naturalHeight,
+  }));
+  assert.equal(backupQr.complete, true, "Pgyer backup QR is loaded");
+  assert.ok(backupQr.naturalWidth > 0 && backupQr.naturalHeight > 0, "Pgyer backup QR has image dimensions");
   assert.equal(await page.locator("script[src^='http'],link[rel='stylesheet'][href^='http'],img[src^='http']").count(), 0);
   assert.equal(await page.locator("#browser-note").isVisible(), false);
   assert.equal(await page.locator(".more-details").getAttribute("open"), null, "release details start collapsed");
@@ -61,7 +71,7 @@ async function inspectViewport(browser, origin, viewport, name, colorScheme = "l
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   assert.ok(overflow <= 1, `no horizontal overflow (${name}, overflow=${overflow})`);
 
-  for (const selector of [".brand", ".site-nav a", ".more-details summary", ".footer-nav a"]) {
+  for (const selector of [".brand", ".site-nav a", ".backup-download", ".more-details summary", ".footer-nav a"]) {
     const boxes = await page.locator(selector).evaluateAll((nodes) => nodes.map((node) => {
       const box = node.getBoundingClientRect();
       return { width: box.width, height: box.height };
@@ -191,6 +201,9 @@ async function main() {
     const apkResponse = await fetch(origin + expectedDownload, { method: "HEAD" });
     assert.equal(apkResponse.status, 200);
     assert.equal(apkResponse.headers.get("content-type"), "application/vnd.android.package-archive");
+    const backupQrResponse = await fetch(origin + "assets/pgyer-download-qr.svg");
+    assert.equal(backupQrResponse.status, 200);
+    assert.match(backupQrResponse.headers.get("content-type"), /image\/svg\+xml/);
     assert.equal(mobilePage.url(), origin, "download does not navigate away from the page");
     await mobileContext.close();
 
@@ -211,6 +224,7 @@ async function main() {
       results,
       sameOriginDownload: true,
       checksumVerified: true,
+      backupQr: true,
       inAppBrowserNotice: true,
       darkMode: true,
       minimumHitArea: "44x44",

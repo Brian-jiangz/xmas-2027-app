@@ -6,7 +6,9 @@ const path = require("path");
 const QRCode = require("qrcode");
 
 const url = process.env.QR_URL || "https://brian-jiangz.github.io/xmas-2027-app/";
+const backupUrl = process.env.PGYER_QR_URL || "https://www.pgyer.com/xmas-android";
 const root = path.resolve(__dirname, "..");
+const siteRoot = path.join(root, "site");
 const options = {
   errorCorrectionLevel: "H",
   margin: 4,
@@ -26,10 +28,28 @@ async function main() {
     type: "svg",
   });
   fs.writeFileSync(path.join(root, "qr-code.svg"), svg, "utf8");
+
+  await QRCode.toFile(path.join(siteRoot, "assets", "pgyer-download-qr.png"), backupUrl, {
+    ...options,
+    width: 480,
+  });
+  const backupSvg = await QRCode.toString(backupUrl, {
+    ...options,
+    type: "svg",
+  });
+  fs.writeFileSync(path.join(siteRoot, "assets", "pgyer-download-qr.svg"), backupSvg, "utf8");
+
   console.log(JSON.stringify({
-    url,
-    png: "qr-code.png",
-    svg: "qr-code.svg",
+    site: {
+      url,
+      png: "qr-code.png",
+      svg: "qr-code.svg",
+    },
+    pgyerBackup: {
+      url: backupUrl,
+      png: "site/assets/pgyer-download-qr.png",
+      svg: "site/assets/pgyer-download-qr.svg",
+    },
   }, null, 2));
 }
 

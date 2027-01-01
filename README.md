@@ -42,12 +42,15 @@ The APK is the signed release from
   ads. When a WeChat, Weibo, QQ or similar in-app browser is detected, the page
   shows a short notice explaining how to reopen it in the system browser if
   the download does not start.
-- The QR code points to the stable GitHub Pages address, so updating the app
-  does not require reprinting the QR code.
+- The printable QR code points to the stable GitHub Pages address, so updating
+  the app does not require reprinting it.
+- A second, locally served QR code and clickable card point to the existing
+  Pgyer listing as an availability fallback. No Pgyer content is loaded unless
+  the visitor opens that link.
 
 GitHub can be slower or intermittently unavailable from mainland China. The
-existing Pgyer listing can remain as an alternative China mirror; this page
-does not link to or load anything from Pgyer.
+existing Pgyer listing is presented as a backup China mirror. It may lag behind
+the direct download and must not be treated as a checksum-identical copy.
 
 ## Interface
 
@@ -57,7 +60,8 @@ does not link to or load anything from Pgyer.
   text enlargement scales the layout. The page is verified at 200% text on a
   390 px viewport without horizontal overflow.
 - Uses a centered product lockup and short feature copy for a calm first
-  view. Installation steps, release facts and SHA-256 verification stay
+  view, followed by a secondary Pgyer backup card with its own QR code.
+  Installation steps, release facts and SHA-256 verification stay
   available in a native, collapsed-by-default disclosure below.
 - Uses a translucent sticky toolbar material over the content layer, with a
   solid fallback for reduced transparency and browsers without
@@ -103,13 +107,16 @@ npm test
 
 `npm test` checks color contrast, desktop, tablet and mobile layouts in light
 and dark mode, first-screen download visibility, 44 px hit areas, 200% text,
-reduced motion, same-origin assets, responsive overflow, checksum copying, the
-actual APK download hash and the in-app browser notice.
+reduced motion, same-origin assets, the Pgyer backup link and QR, responsive
+overflow, checksum copying, the actual APK download hash and the in-app browser
+notice.
 
 ## Notes
 
 - Android still shows its standard confirmation when an app is installed
   outside Google Play. This is separate from the Pgyer advertising page.
+- Pgyer is an external availability fallback. Verify its listed build before
+  each release; do not describe it as the same binary as the direct download.
 - The APK requests only `POST_NOTIFICATIONS` and has no Internet permission.
 - App icon and official conference banner are copied from the XMAS app asset
   catalog. Lucide icon paths are inlined under the ISC license.
